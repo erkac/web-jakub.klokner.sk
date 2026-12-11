@@ -1,5 +1,8 @@
 services:
   web:
+    # Built by GitHub Actions on push + weekly; `build:` kept for local builds (--build).
+    # Watchtower rolls new images out.
+    image: ghcr.io/erkac/web-jakub.klokner.sk:latest
     build:
       context: ..
       dockerfile: docker/Dockerfile
@@ -26,9 +29,6 @@ services:
       - "traefik.http.services.jakub-app.loadbalancer.sticky.cookie.name=lb_sticky"
       - "traefik.http.services.jakub-app.loadbalancer.sticky.cookie.secure=true"
       - "traefik.http.services.jakub-app.loadbalancer.sticky.cookie.httpOnly=true"
-
-      # Disable Watchtower
-      - "com.centurylinklabs.watchtower.enable=false"
 
     networks:
       - traefik
